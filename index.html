@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Luis Rossi | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #ff007a;
+            --bg: #050505;
+            --card: rgba(20, 20, 25, 0.9);
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #1a1a3a, transparent);
+            z-index: -1;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .lang-btn {
+            background: transparent; border: 1px solid rgba(255,255,255,0.2);
+            color: white; padding: 5px 10px; border-radius: 6px;
+            cursor: pointer; font-size: 0.7rem; margin-left: 5px;
+        }
+        .lang-btn.active { background: var(--primary); color: #000; font-weight: bold; }
+
+        /* Content */
+        .container { max-width: 900px; margin: 140px auto 60px; padding: 0 20px; }
+
+        header { text-align: center; margin-bottom: 80px; }
+        h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -2px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .info-sub { font-size: 1.1rem; color: var(--text-dim); margin-top: 10px; }
+
+        section { margin-bottom: 80px; scroll-margin-top: 120px; }
+        h2 { font-size: 1.8rem; margin-bottom: 30px; display: flex; align-items: center; gap: 15px; }
+        h2::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+        .card { background: var(--card); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; transition: 0.3s; }
+        .card:hover { border-color: rgba(0, 210, 255, 0.3); }
+
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .tag { font-size: 0.7rem; color: var(--primary); background: rgba(0,210,255,0.1); padding: 3px 8px; border-radius: 4px; margin-right: 5px; font-weight: bold; }
+
+        /* Chat Widget */
+        #chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 2000; display: flex; flex-direction: column; align-items: flex-end; }
+        #chat-button { width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 25px rgba(0,210,255,0.4); transition: 0.3s; font-size: 1.5rem; }
+        #chat-window { width: 350px; height: 450px; background: #0f0f13; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; margin-bottom: 15px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        #chat-header { background: #1a1a1a; padding: 15px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        #chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; }
+        .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; }
+        .msg.bot { background: #1c1c24; align-self: flex-start; color: #fff; }
+        .msg.user { background: var(--primary); color: #000; align-self: flex-end; font-weight: 600; }
+        #chat-input-area { padding: 15px; display: flex; gap: 10px; background: #0a0a0a; }
+        #chat-input { flex: 1; background: #1a1a1a; border: none; padding: 10px; border-radius: 8px; color: white; outline: none; }
+        #chat-send { background: var(--primary); border: none; width: 40px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#about" id="nav-0">Sobre</a>
+            <a href="#experience" id="nav-1">Experiência</a>
+            <a href="#projects" id="nav-2">Projetos</a>
+        </div>
+        <div>
+            <button class="lang-btn active" onclick="updateLang('pt')">PT</button>
+            <button class="lang-btn" onclick="updateLang('en')">EN</button>
+            <button class="lang-btn" onclick="updateLang('jp')">JP</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Rafael Luis Rossi</h1>
+            <div id="h-sub" class="info-sub"></div>
+        </header>
+
+        <section id="about">
+            <h2 id="t-about"></h2>
+            <div class="card"><p id="d-about"></p></div>
+        </section>
+
+        <section id="experience">
+            <h2 id="t-exp"></h2>
+            <div id="e-container"></div>
+        </section>
+
+        <section id="projects">
+            <h2 id="t-projects"></h2>
+            <div class="project-grid" id="p-container"></div>
+        </section>
+    </div>
+
+    <div id="chat-widget">
+        <div id="chat-window">
+            <div id="chat-header">Rossi AI Assistant</div>
+            <div id="chat-messages"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Pergunte sobre Rafael...">
+                <button id="chat-send">></button>
+            </div>
+        </div>
+        <div id="chat-button">🤖</div>
+    </div>
+
+    <script>
+        const profile = {
+            pt: {
+                sub: "23 anos | Programador Júnior na Solution Sys",
+                titles: ["Sobre Mim", "Trajetória Profissional", "Projetos & Atuação"],
+                about: "Sou um desenvolvedor focado em evolução contínua. Atualmente contribuo para a Solution Sys, trabalhando diretamente com o sistema SAM. Tenho um histórico que combina a agilidade do atendimento ao cliente com a precisão da engenharia de software.",
+                exp: [
+                    { company: "Solution Sys", role: "Programador Júnior", period: "Atual", desc: "Desenvolvimento e manutenção no sistema SAM, focando em soluções robustas para gestão." },
+                    { company: "Adega Irmãos Rossi", role: "Operador de Caixa / Atendimento", period: "Anterior", desc: "Gestão de fluxo de caixa e experiência do cliente em ambiente de alto volume." }
+                ],
+                projects: [
+                    { t: "Sistema SAM", d: "Atuação técnica em ERP especializado para gestão eficiente.", tags: ["Delphi/SQL", "Business Logic"] },
+                    { t: "Automated Solutions", d: "Scripts e melhorias de processos internos.", tags: ["JavaScript", "Logic"] }
+                ],
+                welcome: "Olá! Sou a IA do Rafael. Pergunte sobre a Solution Sys, o sistema SAM ou a experiência dele!",
+                unknown: "Ainda não tenho essa informação, mas você pode perguntar sobre a Solution Sys ou a Adega!",
+                tags: { exp: "Experiência", age: "23 anos", current: "Atualmente na Solution Sys" }
+            },
+            en: {
+                sub: "23 years old | Junior Developer at Solution Sys",
+                titles: ["About Me", "Professional Journey", "Projects & Work"],
+                about: "I am a developer focused on continuous evolution. Currently, I contribute to Solution Sys, working directly with the SAM system. I have a background that combines customer service agility with software engineering precision.",
+                exp: [
+                    { company: "Solution Sys", role: "Junior Programmer", period: "Present", desc: "Development and maintenance of the SAM system, focusing on robust management solutions." },
+                    { company: "Adega Irmãos Rossi", role: "Cashier / Customer Service", period: "Past", desc: "Cash flow management and customer experience in a high-volume environment." }
+                ],
+                projects: [
+                    { t: "SAM System", d: "Technical work on a specialized ERP for efficient management.", tags: ["Delphi/SQL", "Business Logic"] },
+                    { t: "Automated Solutions", d: "Scripts and internal process improvements.", tags: ["JavaScript", "Logic"] }
+                ],
+                welcome: "Hi! I'm Rafael's AI. Ask me about Solution Sys, the SAM system, or his experience!",
+                unknown: "I don't have that info yet, but feel free to ask about Solution Sys or Adega!",
+                tags: { exp: "Experience", age: "23 years", current: "Currently at Solution Sys" }
+            },
+            jp: {
+                sub: "23歳 | Solution Sys ジュニアプログラマー",
+                titles: ["自己紹介", "職歴", "プロジェクト"],
+                about: "継続的な進化に焦点を当てた開発者です。現在、Solution SysにてSAMシステムの開発に携わっています。接客の機敏さとソフトウェアエンジニアリングの正確さを兼ね備えたバックグラウンドを持っています。",
+                exp: [
+                    { company: "Solution Sys", role: "ジュニアプログラマー", period: "現在", desc: "SAMシステムの開発およびメンテナンスを担当し、堅牢な管理ソリューションに注力。" },
+                    { company: "Adega Irmãos Rossi", role: "レジ・接客", period: "以前", desc: "高ボリュームな環境でのキャッシュフロー管理と顧客体験の向上。" }
+                ],
+                projects: [
+                    { t: "SAMシステム", d: "効率的な管理のための専門ERPにおける技術的業務。", tags: ["Delphi/SQL", "ビジネスロジック"] },
+                    { t: "自動化ソリューション", d: "スクリプト開発と内部プロセスの改善。", tags: ["JavaScript", "ロジック"] }
+                ],
+                welcome: "こんにちは！ラファエルのAIです。Solution SysやSAMシステム、彼の経歴について聞いてください！",
+                unknown: "その情報はまだありませんが、Solution SysやAdegaについて聞いてみてください！",
+                tags: { exp: "経験", age: "23歳", current: "現在 Solution Sys 勤務" }
+            }
+        };
+
+        let lang = 'pt';
+
+        function updateLang(l) {
+            lang = l;
+            const d = profile[l];
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.innerText.toLowerCase() === l));
+            
+            document.getElementById('h-sub').innerText = d.sub;
+            document.getElementById('t-about').innerText = d.titles[0];
+            document.getElementById('d-about').innerText = d.about;
+            document.getElementById('t-exp').innerText = d.titles[1];
+            document.getElementById('t-projects').innerText = d.titles[2];
+
+            document.getElementById('e-container').innerHTML = d.exp.map(e => `
+                <div class="card" style="margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="color:var(--primary)">${e.company}</h3>
+                        <span style="font-size:0.8rem; opacity:0.6">${e.period}</span>
+                    </div>
+                    <div style="font-weight:600; margin:5px 0">${e.role}</div>
+                    <p style="font-size:0.9rem; color:var(--text-dim)">${e.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('p-container').innerHTML = d.projects.map(p => `
+                <div class="card">
+                    <h3>${p.t}</h3>
+                    <p style="font-size:0.9rem; margin:10px 0">${p.d}</p>
+                    <div>${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('chat-messages').innerHTML = `<div class="msg bot">${d.welcome}</div>`;
+        }
+
+        // AI Chat Logic
+        const chatWin = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const chatMsgs = document.getElementById('chat-messages');
+
+        document.getElementById('chat-button').onclick = () => chatWin.style.display = chatWin.style.display === 'flex' ? 'none' : 'flex';
+
+        function askAI() {
+            const val = chatInput.value.trim().toLowerCase();
+            if (!val) return;
+
+            const userDiv = document.createElement('div');
+            userDiv.className = 'msg user';
+            userDiv.innerText = chatInput.value;
+            chatMsgs.appendChild(userDiv);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const d = profile[lang];
+                let reply = d.unknown;
+
+                if (val.includes("sam") || val.includes("solution")) reply = lang === 'pt' ? "Na Solution Sys, Rafael trabalha com o sistema SAM como Programador Júnior." : "At Solution Sys, Rafael works with the SAM system as a Junior Programmer.";
+                else if (val.includes("adega") || val.includes("caixa")) reply = lang === 'pt' ? "Ele trabalhou como caixa na Adega Irmãos Rossi antes da carreira de dev." : "He worked as a cashier at Adega Irmãos Rossi before his dev career.";
+                else if (val.includes("idade") || val.includes("age") || val.includes("anos")) reply = lang === 'pt' ? "Rafael tem 23 anos." : "Rafael is 23 years old.";
+                
+                const botDiv = document.createElement('div');
+                botDiv.className = 'msg bot';
+                botDiv.innerText = reply;
+                chatMsgs.appendChild(botDiv);
+                chatMsgs.scrollTop = chatMsgs.scrollHeight;
+            }, 600);
+        }
+
+        document.getElementById('chat-send').onclick = askAI;
+        chatInput.onkeypress = (e) => { if(e.key === 'Enter') askAI(); };
+
+        document.addEventListener('DOMContentLoaded', () => updateLang('pt'));
+    </script>
+</body>
+</html>
